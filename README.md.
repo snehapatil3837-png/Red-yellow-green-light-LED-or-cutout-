@@ -1,0 +1,27 @@
+import matplotlib.pyplot as plt
+from matplotlib.patches import Circle
+from IPython.display import display, clear_output
+import time
+
+colors = ["red", "yellow", "green"]
+
+for light in colors:
+    fig, ax = plt.subplots(figsize=(3, 5))
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+
+    positions = [0.8, 0.5, 0.2]
+
+    for color, pos in zip(colors, positions):
+        ax.add_patch(Circle(
+            (0.5, pos), 0.12,
+            color=color if color == light else "gray"
+        ))
+
+    ax.axis("off")
+    display(fig)
+    print("Current Light:", light.upper())
+
+    plt.close(fig)
+    time.sleep(2)
+    clear_output(wait=True)
